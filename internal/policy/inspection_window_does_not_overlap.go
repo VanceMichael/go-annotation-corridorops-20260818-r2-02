@@ -14,10 +14,7 @@ func EvaluateInspectionWindowDoesNotOverlap(ctx Context) (Result, error) {
 	}
 	conflicts := make([]string, 0)
 	for i := range ctx.ExistingStarts {
-		startsInside := ctx.StartsAt.After(ctx.ExistingStarts[i])
-		endsInside := ctx.EndsAt.Before(ctx.ExistingEnds[i])
-		strictlyContained := startsInside && endsInside
-		if strictlyContained {
+		if overlap(ctx.StartsAt, ctx.EndsAt, ctx.ExistingStarts[i], ctx.ExistingEnds[i]) {
 			conflicts = append(conflicts, ctx.ExistingIDs[i])
 		}
 	}
